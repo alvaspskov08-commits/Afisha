@@ -1,0 +1,271 @@
+body {
+    background-color: #ffffff; 
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    color: #8f8273; /* Белый текст */
+    margin: 0;
+    padding: 40px 20px;
+}
+h1 {
+    text-align: center;
+    font-size: 48px;
+    text-transform: uppercase;
+    letter-spacing: 4px; /* Расстояние между буквами */
+    margin-bottom: 50px;
+    color: #696558; /* Золотой цвет */
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5); /* Тень */
+      animation: pulseShadow 3s infinite alternate;
+}
+
+@keyframes pulseShadow {
+    from { text-shadow: 2px 2px 4px rgba(110, 98, 86, 0.3); }
+    to { text-shadow: 2px 2px 15px rgba(110, 98, 86, 0.8); }
+}
+
+.card {
+    background-color: #d9cdb8;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3); /* Тень под карточкой */
+    border-bottom: 5px solid #696558; /* Золотая полоска снизу */
+    transition: transform 0.3s ease; /* Плавность при наведении */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 150px; /* Задаем минимальную высоту, чтобы все карточки были одинаковыми */
+}
+
+.card:hover {
+    transform: translateY(-10px); /* Карточка подпрыгивает вверх */
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+}
+.card h2 {
+    color: #452f24;
+    font-size: 24px;
+    margin-top: 0;
+}
+.card p {
+    color: #452f24;
+    font-size: 16px;
+    line-height: 1.5;
+}
+.afisha-container {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(200px, 1fr));
+    gap: 30px;
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+    justify-content: center;
+}
+/* Заставляем каждую карточку занимать 2 колонки из 6 (чтобы влезло ровно 3 штуки в ряд: 2+2+2=6) */
+.card-link {
+    grid-column: span 2;
+}
+
+/* А теперь магия: заставляем нижние две карточки смещаться на 1 колонку, 
+   чтобы они встали идеально по центру */
+.card-bottom:nth-child(4) {
+    grid-column: 2 / span 2; /* Первая нижняя карточка начинается со 2-й колонки */
+}
+
+.card-bottom:nth-child(5) {
+    grid-column: 4 / span 2; /* Вторая нижняя карточка начинается с 4-й колонки */
+}
+.bg-paper {
+    position: fixed; /* Фиксируем на экране */
+    bottom: -50px; /* Чуть-чуть уходит за нижний край */
+    left: -50px; /* Чуть-чуть уходит за левый край */
+    width: 400px; /* Размер рукописи */
+    z-index: -2; /* Самый дальний план */
+    opacity: 0.8; /* Легкая прозрачность */
+}
+.bg-lace {
+    position: fixed;
+    top: 0;
+    right: 0; /* Прижимаем к правому краю */
+    height: 100vh; /* Растягиваем на всю высоту экрана */
+    z-index: -1; /* Ближе к нам, чем рукопись */
+}
+/* Анимация появления */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px); /* Начинаем чуть ниже */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0); /* Встаем на место */
+    }
+}
+
+/* Применяем анимацию к заголовку и карточкам */
+h1 {
+    animation: fadeUp 1s ease-out forwards;
+}
+
+.card {
+    animation: fadeUp 1s ease-out forwards;
+    opacity: 0; /* Изначально скрыты */
+}
+
+/* Задержка для второй карточки, чтобы они появлялись по очереди */
+.card:nth-child(1) { animation-delay: 0.2s; }
+.card:nth-child(2) { animation-delay: 0.4s; }
+/* Кнопка Назад */
+.back-btn {
+    display: inline-block;
+    margin-bottom: 30px;
+    padding: 10px 20px;
+    background-color: #d9cdb8;
+    color: #3e2723;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.back-btn:hover {
+    background-color: #c4b5a0;
+}
+
+/* Контейнер страницы спектакля */
+.spektakl-page {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: rgba(244, 239, 228, 0.95); /* Бежевый фон, чуть прозрачный */
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.spektakl-page p {
+    color: #5d4037;
+    line-height: 1.8;
+    font-size: 18px;
+}
+
+/* Картинка на странице */
+.poster {
+    width: 100%;
+    max-width: 400px;
+    display: block;
+    margin: 20px auto;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Стильная кнопка "Купить билет" */
+.buy-btn {
+    display: block;
+    width: 200px;
+    margin: 40px auto 0;
+    padding: 15px;
+    background-color: #6e6256;
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.buy-btn:hover {
+    background-color: #8f8273;
+    transform: scale(1.05); /* Кнопка немного увеличивается */
+}
+.card-link {
+    text-decoration: none; /* Убираем подчеркивание */
+    color: inherit; /* Наследуем цвет текста */
+    display: block; /* Чтобы ссылка занимала нужное место */
+    width: 100%;
+}
+/* Стили для страницы спектакля */
+.spektakl-page {
+    max-width: 800px;
+    margin: 40px auto;
+    background-color: rgba(244, 239, 228, 0.95);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 1;
+}
+
+.spektakl-page h1 {
+    text-align: center;
+    font-size: 36px;
+    color: #3e2723;
+    margin-bottom: 30px;
+    text-shadow: none; /* Убираем тень, чтобы текст был четким */
+}
+
+.spektakl-page h2 {
+    color: #6e6256;
+    border-bottom: 2px solid #d9cdb8;
+    padding-bottom: 10px;
+    margin-top: 30px;
+}
+
+.spektakl-page p {
+    color: #5d4037;
+    line-height: 1.8;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+/* Блок с датами и адресом */
+.info-block {
+    background-color: rgba(217, 205, 184, 0.4);
+    padding: 20px 30px;
+    border-left: 5px solid #6e6256;
+    border-radius: 5px;
+    margin-bottom: 30px;
+}
+
+.info-block p {
+    margin: 10px 0;
+    font-size: 18px;
+}
+
+/* Кнопка "Назад" */
+.back-btn {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 10px 20px;
+    background-color: #d9cdb8;
+    color: #3e2723;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.back-btn:hover {
+    background-color: #c4b5a0;
+}
+
+/* Кнопка "Купить билет" */
+.buy-btn {
+    display: block;
+    width: 250px;
+    margin: 40px auto 0;
+    padding: 15px;
+    background-color: #6e6256;
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    /* ВОТ ЭТИ ТРИ СТРОЧКИ НУЖНО ДОБАВИТЬ: */
+    text-align: center;      /* Выравниваем текст по центру */
+    text-decoration: none;   /* Убираем подчеркивание */
+    font-family: inherit;    /* Чтобы шрифт совпадал с остальным сайтом */
+
+}
+
+.buy-btn:hover {
+    background-color: #8f8273;
+    transform: scale(1.05);
+}
